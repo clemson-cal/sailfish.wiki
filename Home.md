@@ -4,7 +4,7 @@
 ```
 git clone git@github.com:clemson-cal/sailfish.git
 ```
-2. Install Python modules
+2. Install dependency Python modules
 ```
 pip3 install --user cffi
 pip3 install --user cupy-cuda11x
