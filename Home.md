@@ -5,9 +5,9 @@
 git clone git@github.com:clemson-cal/sailfish.git
 ```
 2. Install dependency Python modules
-```
-pip3 install --user cffi
-pip3 install --user cupy-cuda111
+```bash
+pip3 install --user cffi # only needed for running in CPU mode
+pip3 install --user cupy-cuda111 # only needed for running in GPU mode
 ```
 3. Get a compute node
 ```
