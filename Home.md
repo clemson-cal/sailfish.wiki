@@ -1,7 +1,7 @@
-## Running on Palmetto (Clemson)
+# Running on Palmetto (Clemson)
 
 1. Checkout sailfish
-```
+```bash
 git clone git@github.com:clemson-cal/sailfish.git
 ```
 2. Install dependency Python modules
@@ -10,25 +10,25 @@ pip3 install --user cffi # only needed for running in CPU mode
 pip3 install --user cupy-cuda111 # only needed for running in GPU mode
 ```
 3. Get an interactive compute node
-```
+```bash
 qsub -I -l select=1:ncpus=56:mem=200gb:ngpus=2:gpu_model=a100,walltime=24:00:00
 ```
 4. Load the cuda module
-```
+```bash
 module load cuda/11.1.1-gcc/9.5.0
 ```
 5. Go to the sailfish directory and run something
-```
+```bash
 cd sailfish
 ./scripts/main.py -g kitp-code-comparison
 ```
 
 To redirect your data outputs to the zfs filesystem, add the flag `-o /zfs/warpgate/your-username`.
 
-## Running on Pleiades (NASA)
+# Running on Pleiades (NASA)
 
 1. Checkout sailfish
-```
+```bash
 git clone git@github.com:clemson-cal/sailfish.git
 ```
 
@@ -36,31 +36,56 @@ git clone git@github.com:clemson-cal/sailfish.git
 
 Pleiades has a good installation of Python 3.9.5 that already has `cffi`. They are on CUDA 11.0; the matching `cupy` version is `cupy-cuda110`.
 
-```
+```bash
 module load python3
 pip3 install cupy-cuda110
 ```
 
 3. Get an interactive compute node (below will give you one of the nodes with 8 NVIDIA V100's)
-```
+```bash
 qsub -I -l select=1:ncpus=1:model=sky_gpu:ngpus=8,walltime=0:30:00 -q devel@pbspl4
 ```
 
 4. Load modules
-```
+```bash
 module load python3 cuda
 ```
 
 5. Go to the sailfish directory and run something
-```
+```bash
 cd sailfish
 ./scripts/main.py -g kitp-code-comparison
 ```
 
-## Running on Greene (NYU)
+Here is a sample submission script for running on Pleiades (note use of `v100@pbspl4` queue).
+
+```bash
+#PBS -N r10-n2k-e00-q05
+#PBS -l select=1:ncpus=1:model=sky_gpu:ngpus=4,walltime=24:00:00
+#PBS -q v100@pbspl4
+
+module load python3 cuda
+
+cd $PBS_O_WORKDIR
+
+./scripts/main.py kitp-code-comparison \
+    --model which_diagnostics=forces \
+      eccentricity=0.0 mass_ratio=0.5 \
+      sink_radius=0.03 softening_length=0.03 \
+    --new-timestep-cadence=10 --cfl=0.2 --patches=4 -g \
+    --resolution=2000 --checkpoint=50.0 --timeseries=0.01 -e 3000 \
+    -o data/r10-n2k-e00-q05 > r10-n2k-e00-q05.out
+```
+
+To check on your runs on a GPU queue you also need to specify the queue name for the `qstat` command, e.g.
+```bash
+qstat v100@pbspl4 -u your-username
+```
+
+# Running on Greene (NYU)
 
 1. Checkout sailfish
-```
+```bash
 git clone git@github.com:clemson-cal/sailfish.git
 ```
 
@@ -71,7 +96,7 @@ pip3 install cupy-cudaXXX # cupy wheel must match the Cuda version of your Singu
 
 3. Write a SLURM job submission script that starts your Singularity image and runs Sailfish; 
 e.g. run.sbatch:
-```
+```bash
 #!/bin/bash
 
 #SBATCH --job-name=my-job
@@ -92,28 +117,26 @@ singularity exec --nv \
 ```
 
 4. Submit to the queue
-```
+```bash
 sbatch run.sbatch
 ```
 
-## Running on workstations
+# Running on workstations
 The primary difference when running on a workstation is installing the correct version of cupy for your machine. 
-#### NVIDIA GPUs
+## NVIDIA GPUs
 On a workstation running CUDA version 11.7 with an NVIDIA GPU, one would run
 ```bash
 pip3 install --user cupy-cuda117 # only needed for running in GPU mode
 ```
 To check which CUDA version is installed, you can run
-```
+```bash
 nvidia-smi
 ```
-#### AMD GPUs
+## AMD GPUs
 At the moment, cupy only seems to support versions 4.3 and 5.0 of ROCm. You can check which version is installed using
 ```bash
 apt show rocm-libs # on a system with the apt package manager
-```
-```bash
-yum info rocm-libs # on a system with the yum package manager
+ocm-libs # on a system with the yum package manager
 ```
 Then, install the version of cupy corresponding to your ROCm version, e.g.
 ```bash
