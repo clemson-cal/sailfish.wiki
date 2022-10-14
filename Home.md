@@ -1,4 +1,4 @@
-## Running on Palmetto
+## Running on Palmetto (Clemson)
 
 1. Checkout sailfish
 ```
@@ -9,7 +9,7 @@ git clone git@github.com:clemson-cal/sailfish.git
 pip3 install --user cffi # only needed for running in CPU mode
 pip3 install --user cupy-cuda111 # only needed for running in GPU mode
 ```
-3. Get a compute node
+3. Get an interactive compute node
 ```
 qsub -I -l select=1:ncpus=56:mem=200gb:ngpus=2:gpu_model=a100,walltime=24:00:00
 ```
@@ -17,6 +17,40 @@ qsub -I -l select=1:ncpus=56:mem=200gb:ngpus=2:gpu_model=a100,walltime=24:00:00
 ```
 module load cuda/11.1.1-gcc/9.5.0
 ```
+5. Go to the sailfish directory and run something
+```
+cd sailfish
+./scripts/main.py -g kitp-code-comparison
+```
+
+To redirect your data outputs to the zfs filesystem, add the flag `-o /zfs/warpgate/your-username`.
+
+## Running on Pleiades (NASA)
+
+1. Checkout sailfish
+```
+git clone git@github.com:clemson-cal/sailfish.git
+```
+
+2. Install dependency Python modules
+
+Pleiades has a good installation of Python 3.9.5 that already has `cffi`. They are on CUDA 11.0; the matching `cupy` version is `cupy-cuda110`.
+
+```
+module load python3
+pip3 install cupy-cuda110
+```
+
+3. Get an interactive compute node (below will give you one of the nodes with 8 NVIDIA V100's)
+```
+qsub -I -l select=1:ncpus=1:model=sky_gpu:ngpus=8,walltime=0:30:00 -q devel@pbspl4
+```
+
+4. Load modules
+```
+module load python3 cuda
+```
+
 5. Go to the sailfish directory and run something
 ```
 cd sailfish
