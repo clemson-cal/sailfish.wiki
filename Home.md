@@ -23,6 +23,45 @@ cd sailfish
 ./scripts/main.py -g kitp-code-comparison
 ```
 
+## Running on Greene (NYU)
+
+1. Checkout sailfish
+```
+git clone git@github.com:clemson-cal/sailfish.git
+```
+
+2. [Create a Singularity overlay](https://sites.google.com/nyu.edu/nyu-hpc/hpc-systems/greene/software/singularity-with-miniconda?authuser=0). Install dependency Python modules to the environment when instructed:
+```bash
+pip3 install cupy-cudaXXX # cupy wheel must match the Cuda version of your Singularity image (e.g. cupy-cuda112 for Cuda/11.2)
+```
+
+3. Write a SLURM job submission script that starts your Singularity image and runs Sailfish; 
+e.g. run.sbatch:
+```
+#!/bin/bash
+
+#SBATCH --job-name=my-job
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=4
+#SBATCH --time=48:00:00
+#SBATCH --gres=gpu:4         # gres=gpu:v100:4 to request only v100's
+#SBATCH --mem=2GB
+
+module purge
+
+singularity exec --nv \
+	    --overlay /scratch/<NetID>/my_singularity/my_example.ext3:ro \
+	    /scratch/work/public/singularity/cuda11.2.2-cudnn8-devel-ubuntu20.04.sif \
+	    /bin/bash -c \
+        "source /ext3/env.sh; python ~/sailfish/scripts/main.py kitp-code-comparison --mode gpu --patches 4"  # patches match cpus-per-task/num gpus
+```
+
+4. Submit to the queue
+```
+sbatch run.sbatch
+```
+
 ## Running on workstations
 The primary difference when running on a workstation is installing the correct version of cupy for your machine. 
 #### NVIDIA GPUs
