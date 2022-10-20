@@ -142,3 +142,12 @@ Then, install the version of cupy corresponding to your ROCm version, e.g.
 ```bash
 pip3 install --user cupy-rocm-5-0
 ```
+
+General cupy install for ROCm runtime (requires modern GCC to handle std::enable_if statements in HIP libs)
+```bash
+$ export HCC_AMDGPU_TARGET=<gfxid> # This is under the Name section when running rocminfo. MI50s give gfx906
+$ export __HIP_PLATFORM_HCC__
+$ export CUPY_INSTALL_USE_HIP=1
+$ export ROCM_HOME=/opt/rocm # Typical rocm install location. Might vary from system to system
+$ pip install cupy
+```
