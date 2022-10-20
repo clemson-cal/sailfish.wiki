@@ -136,7 +136,7 @@ nvidia-smi
 At the moment, cupy only seems to support versions 4.3 and 5.0 of ROCm. You can check which version is installed using
 ```bash
 apt show rocm-libs # on a system with the apt package manager
-ocm-libs # on a system with the yum package manager
+yum info rocm-libs # on a system with the yum package manager
 ```
 Then, install the version of cupy corresponding to your ROCm version, e.g.
 ```bash
