@@ -154,4 +154,4 @@ $ pip install cupy
 
 ### Note!
 the cupy module somehow translates the various `cupy.cuda.runtime` calls to the respective rocm runtime automatically, so there
-is no disruption to current implementation of `sailfish` even on ROCm systems. 
+is no disruption to the current implementation of `sailfish` even on ROCm systems. 
