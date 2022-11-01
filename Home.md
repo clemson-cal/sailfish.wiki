@@ -13,9 +13,10 @@ pip3 install --user cupy-cuda111 # only needed for running in GPU mode
 ```bash
 qsub -I -l select=1:ncpus=56:mem=200gb:ngpus=2:gpu_model=a100,walltime=24:00:00
 ```
-4. Load the cuda module
+4. Load the CUDA module, and specify a reductions accelerator ([see documentation](https://docs.cupy.dev/en/stable/user_guide/performance.html#use-cub-cutensor-backends-for-reduction-and-other-routines)):
 ```bash
 module load cuda/11.1.1-gcc/9.5.0
+export CUPY_ACCELERATORS=cub
 ```
 5. Go to the sailfish directory and run something
 ```bash
