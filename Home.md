@@ -176,7 +176,7 @@ bin/sailfish circumbinary-disk -g -c1.0 -e1.0 -o /home/westernacherjrws/data1 > 
 ```
 
 # Running on workstations
-The primary difference when running on a workstation is installing the correct version of cupy for your machine. 
+The primary difference when running on a workstation is installing the correct version of `cupy` for your machine. 
 ## NVIDIA GPUs
 On a workstation running CUDA version 11.7 with an NVIDIA GPU, one would run
 ```bash
@@ -187,7 +187,7 @@ To check which CUDA version is installed, you can run
 nvidia-smi
 ```
 ## AMD GPUs
-At the moment, cupy only seems to support versions 4.3 and 5.0 of ROCm. You can check which version is installed using
+At the moment, `cupy` only seems to support versions 4.3 and 5.0 of ROCm. You can check which version is installed using
 ```bash
 apt show rocm-libs # on a system with the apt package manager
 yum info rocm-libs # on a system with the yum package manager
@@ -197,7 +197,7 @@ Then, install the version of cupy corresponding to your ROCm version, e.g.
 pip3 install --user cupy-rocm-5-0
 ```
 
-General cupy install for ROCm runtime (requires modern GCC to handle `std::enable_if` statements in HIP libs)
+General `cupy` install for ROCm runtime (requires modern GCC to handle `std::enable_if` statements in HIP libs)
 ```bash
 export HCC_AMDGPU_TARGET=<gfxid> # this is under the Name section when running rocminfo; MI50s give gfx906
 export __HIP_PLATFORM_HCC__
@@ -207,4 +207,4 @@ pip3 install cupy
 ```
 
 ### Note
-On ROCm, the `cupy` module redirects `cupy.cuda.runtime` calls to the ROCm runtime automatically, so pieces of `sailfish` source code that seem specialized to the CUDA runtime are actually agnostic to the hardware.
+On ROCm, the `cupy` module redirects `cupy.cuda.runtime` calls to the ROCm runtime automatically, so pieces of sailfish source code that seem specialized to the CUDA runtime are actually agnostic to the hardware.
