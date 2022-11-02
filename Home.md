@@ -21,7 +21,7 @@ export CUPY_ACCELERATORS=cub
 5. Go to the sailfish directory and run something
 ```bash
 cd sailfish
-./scripts/main.py -g kitp-code-comparison
+bin/sailfish -g kitp-code-comparison
 ```
 
 To redirect your data outputs to the zfs filesystem, add the flag `-o /zfs/warpgate/your-username`.
@@ -55,7 +55,7 @@ module load python3 cuda
 5. Go to the sailfish directory and run something
 ```bash
 cd sailfish
-./scripts/main.py -g kitp-code-comparison
+bin/sailfish -g kitp-code-comparison
 ```
 
 Here is a sample submission script for running on Pleiades (note use of `v100@pbspl4` queue).
@@ -69,7 +69,7 @@ module load python3 cuda
 
 cd $PBS_O_WORKDIR
 
-./scripts/main.py kitp-code-comparison \
+bin/sailfish kitp-code-comparison \
     --model which_diagnostics=forces \
       eccentricity=0.0 mass_ratio=0.5 \
       sink_radius=0.03 softening_length=0.03 \
@@ -111,10 +111,12 @@ e.g. run.sbatch:
 module purge
 
 singularity exec --nv \
-	    --overlay /scratch/<NetID>/my_singularity/my_example.ext3:ro \
+  --overlay /scratch/<NetID>/my_singularity/my_example.ext3:ro \
 	    /scratch/work/public/singularity/cuda11.2.2-cudnn8-devel-ubuntu20.04.sif \
 	    /bin/bash -c \
-        "source /ext3/env.sh; python ~/sailfish/scripts/main.py kitp-code-comparison --mode gpu --patches 4"  # patches match cpus-per-task/num gpus
+  "source /ext3/env.sh; python ~/sailfish/bin/sailfish kitp-code-comparison --mode=gpu --patches=4"
+
+# None: in GPU mode (only), choose --patches=<num GPUS>
 ```
 
 4. Submit to the queue
@@ -126,40 +128,30 @@ sbatch run.sbatch
 
 1. Log into the `alice1` or `alice2` login nodes
 2. Load Python module
-```
+```bash
 module load Python/3.9.5-GCCcore-10.3.0
 ```
 3. Create a virtual environment (e.g. named `venv_sailfish`) and activate it
-```
+```bash
 python -m venv venv_sailfish
 source venv_sailfish/bin/activate
 ```
-4.
-Install preparatory things
-```
+4. Install dependencies
+```bash
 pip install --upgrade pip
 pip install --upgrade setuptools
 pip install wheel
 pip install numpy
+pip install cffi # if you want to run on CPUs
+pip install cupy # if you want to run on GPUS
+pip install matplotlib # if you want to run the plotting script on the cluster
 ```
-5. Install `cupy` if you want to run on GPUs
-```
-pip install cupy
-```
-6. Install `cffi` if you want to run on CPUs
-```
-pip install cffi
-```
-7. Install `matplotlib` if you want to run the plotting script
-```
-pip install matplotlib
-```
-8. Checkout sailfish
+5. Checkout sailfish
 ```bash
 git clone https://github.com/clemson-cal/sailfish.git
 ```
-9. Here is an example job submission script
-```
+6. Here is an example job submission script
+```bash
 #!/bin/bash
 #SBATCH --job-name=example
 #SBATCH --mail-user="your-email@strw.leidenuniv.nl"
@@ -179,10 +171,8 @@ export CUPY_ACCELERATORS=cub
 nvidia-smi
 
 cat $PBS_NODEFILE | uniq
-
 cd sailfish
-
-python3 scripts/main.py circumbinary-disk -g -c1.0 -e1.0 -o /home/westernacherjrws/data1 > example_output_file
+bin/sailfish circumbinary-disk -g -c1.0 -e1.0 -o /home/westernacherjrws/data1 > example_output_file
 ```
 
 # Running on workstations
