@@ -122,6 +122,69 @@ singularity exec --nv \
 sbatch run.sbatch
 ```
 
+# Running on ALICE (Leiden University)
+
+1. Log into the `alice1` or `alice2` login nodes
+2. Load Python module
+```
+module load Python/3.9.5-GCCcore-10.3.0
+```
+3. Create a virtual environment (e.g. named `venv_sailfish`) and activate it
+```
+python -m venv venv_sailfish
+source venv_sailfish/bin/activate
+```
+4.
+Install preparatory things
+```
+pip install --upgrade pip
+pip install --upgrade setuptools
+pip install wheel
+pip install numpy
+```
+5. Install `cupy` if you want to run on GPUs
+```
+pip install cupy
+```
+6. Install `cffi` if you want to run on CPUs
+```
+pip install cffi
+```
+7. Install `matplotlib` if you want to run the plotting script
+```
+pip install matplotlib
+```
+8. Checkout sailfish
+```bash
+git clone https://github.com/clemson-cal/sailfish.git
+```
+9. Here is an example job submission script
+```
+#!/bin/bash
+#SBATCH --job-name=example
+#SBATCH --mail-user="your-email@strw.leidenuniv.nl"
+#SBATCH --mail-type="ALL"
+#SBATCH --time=00:01:00
+#SBATCH --partition=gpu-short
+#SBATCH --output=example%j.out
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=150gb
+#SBATCH --gres=gpu:1
+
+cd /home/your-username/
+module load Python/3.9.5-GCCcore-10.3.0
+source venv_sailfish/bin/activate
+export CUPY_ACCELERATORS=cub
+nvidia-smi
+
+cat $PBS_NODEFILE | uniq
+
+cd sailfish
+
+python3 scripts/main.py circumbinary-disk -g -c1.0 -e1.0 -o /home/westernacherjrws/data1 > example_output_file
+```
+
 # Running on workstations
 The primary difference when running on a workstation is installing the correct version of cupy for your machine. 
 ## NVIDIA GPUs
