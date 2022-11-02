@@ -206,5 +206,4 @@ export ROCM_HOME=/opt/rocm # typical rocm install location, could vary from syst
 pip3 install cupy
 ```
 
-### Note
-On ROCm, the `cupy` module redirects `cupy.cuda.runtime` calls to the ROCm runtime automatically, so pieces of sailfish source code that seem specialized to the CUDA runtime are actually agnostic to the hardware.
+__Note__: On ROCm, the `cupy` module redirects `cupy.cuda.runtime` calls to the ROCm runtime automatically, so pieces of sailfish source code that seem specialized to the CUDA runtime are actually agnostic to the hardware.
