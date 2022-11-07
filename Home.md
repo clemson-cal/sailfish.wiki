@@ -26,6 +26,15 @@ bin/sailfish -g kitp-code-comparison
 
 To redirect your data outputs to the zfs filesystem, add the flag `-o /zfs/warpgate/your-username`.
 
+__Note__: Palmetto has Python 3.6.8 installed to a system location. However sailfish might soon require Python 3.7 or higher. If so we will need to use Anaconda (which comes with a Python 3.9.12), unless the palmetto admins install a newer vanilla Python. Under Anaconda, the modules and pip-installs would be:
+```bash
+module load anaconda3/2022.05-gcc/9.5.0
+module load cuda/11.6.2-gcc/9.5.0
+pip3 install --user cupy-cuda116
+```
+There is no need to pip-install `cffi` since Anaconda includes one that will work.
+
+
 # Running on Pleiades (NASA)
 
 1. Checkout sailfish
