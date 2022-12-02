@@ -48,8 +48,10 @@ Pleiades has a good installation of Python 3.9.5 that already has `cffi`. They a
 
 ```bash
 module load python3
-pip3 install cupy-cuda110
+pip3 install --upgrade --user cupy-cuda110 numpy loguru
 ```
+
+Note: the final two dependencies are only needed for work on the experimental sailfish v0.6. NumPy needs to be upgraded from the system 1.20 to the newest 1.23, and sailfish v0.6 depends on the `loguru` module for logging.
 
 3. Get an interactive compute node (below will give you one of the nodes with 8 NVIDIA V100's)
 ```bash
